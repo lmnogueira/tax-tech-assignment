@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Usage: ruby bin/run [path_to_basket.txt]
+#   If no path given, runs the three spec baskets to stdout.
+
+$LOAD_PATH.unshift(File.expand_path("../lib", __dir__))
+require "tax_tech_assignment"
+
+def main
+  receipt = Receipt.new
+
+  if ARGV.any?
+    path = ARGV[0]
+    input = File.read(path)
+    puts receipt.generate(input)
+  else
+    # sample baskets for excercise validation
+    baskets = [
+      File.read("spec/fixtures/basket1.txt"),
+      File.read("spec/fixtures/basket2.txt"),
+      File.read("spec/fixtures/basket3.txt"),
+    ]
+    baskets.each_with_index do |basket, i|
+      puts "Output #{i + 1}:"
+      puts receipt.generate(basket)
+      puts
+    end
+  end
+end
+
+main
